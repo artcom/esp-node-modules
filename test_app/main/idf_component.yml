@@ -1,0 +1,6 @@
+## Builds every node module from this checkout, so CI catches breakage without an app.
+dependencies:
+  ld2410_presence:
+    path: ../../components/ld2410_presence
+  idf:
+    version: ">=6.1.0"

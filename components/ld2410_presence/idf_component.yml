@@ -1,0 +1,4 @@
+dependencies:
+  jef-sure/ld2410c: "^0.1.5"
+  idf:
+    version: ">=6.1.0"

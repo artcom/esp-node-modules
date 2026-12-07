@@ -1,0 +1,31 @@
+menu "LD2410 presence sensor"
+
+    orsource "$IDF_PATH/examples/common_components/env_caps/$IDF_TARGET/Kconfig.env_caps"
+
+    config LD2410_UART_PORT_NUM
+        int "UART port number"
+        range 0 2 if IDF_TARGET_ESP32 || IDF_TARGET_ESP32S3
+        default 2 if IDF_TARGET_ESP32 || IDF_TARGET_ESP32S3
+        range 0 1
+        default 1
+        help
+            UART port the LD2410 is connected to.
+
+    config LD2410_UART_TX
+        int "ESP TX pin (to the LD2410 RX)"
+        range ENV_GPIO_RANGE_MIN ENV_GPIO_OUT_RANGE_MAX
+        default 13
+
+    config LD2410_UART_RX
+        int "ESP RX pin (from the LD2410 TX)"
+        range ENV_GPIO_RANGE_MIN ENV_GPIO_IN_RANGE_MAX
+        default 14
+
+    config LD2410_UART_BAUD_RATE
+        int "Baud rate"
+        range 9600 460800
+        default 256000
+        help
+            Factory default of the module is 256000.
+
+endmenu
